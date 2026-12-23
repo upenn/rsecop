@@ -1,11 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, World!</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penn RSE-CoP</title>
+  <link rel="stylesheet" href="vendor/nes.min.css">
+  <style>
+    @font-face {
+      font-family: "Press Start 2P";
+      src: url("vendor/PressStart2P-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --penn-blue: #011f5b;
+      --penn-light-blue: #82afd3;
+      --penn-red: #990000;
+      --penn-yellow: #f2c100;
+      --paper: #f6f4ef;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--penn-blue);
+      font-family: "Press Start 2P", monospace;
+      font-size: 0.75rem;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      width: min(70rem, calc(100% - 2rem));
+      margin: clamp(1.5rem, 5vw, 4rem) auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    h1, h2, h3 { line-height: 1.5; }
+    h1 { font-size: clamp(1.25rem, 4vw, 2.5rem); }
+    h2 { font-size: 1rem; }
+    h3 { font-size: 0.875rem; }
+    p:last-child { margin-bottom: 0; }
+    li { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+
+    .nes-container.is-dark {
+      background-color: var(--penn-blue);
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    header p { max-width: 70ch; }
+    section > h2 { color: var(--penn-red); }
+    .nes-container:not(.is-dark), .nes-container.with-title > .title {
+      background-color: white;
+    }
+
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1rem;
+    }
+
+    .event {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .event-date { color: var(--penn-red); }
+    .event-location { color: var(--penn-light-blue); }
+    .event .nes-btn { margin-top: auto; font-size: 0.625rem; }
+    .event .nes-btn.is-primary,
+    .event .nes-btn.is-primary:hover {
+      color: var(--penn-blue);
+      background-color: var(--penn-light-blue);
+    }
+    .event .nes-btn.is-primary::after { box-shadow: inset -4px -4px #5179a3; }
+    .event .nes-btn.is-primary:hover::after { box-shadow: inset -6px -6px #5179a3; }
+    .event .nes-btn.is-primary:active::after { box-shadow: inset 4px 4px #5179a3; }
+    .event .nes-btn.is-primary:focus { box-shadow: 0 0 0 6px var(--penn-light-blue); }
+    a[href] { color: var(--penn-red); }
+    .mailing-list { color: var(--penn-yellow); }
+  </style>
+  <script src="events.js" defer></script>
 </head>
 <body>
-  <h1>Hello, World!</h1>
+  <main>
+    <!-- Replace the bracketed text here and in the page title above. -->
+    <header class="nes-container is-rounded is-dark">
+      <h1>Penn Research Software Engineering Community of Practice</h1>
+      <p>The Penn RSE-CoP is designed to bring together practictioners of research software engineering from across the University, including students, postdocs and staff, and faculty, to discuss topics of shared interest and share knowledge.</p>
+    </header>
+
+    <section aria-labelledby="events-heading">
+      <h2 id="events-heading">Upcoming Events</h2>
+      <!-- Edit the event list at the top of events.js. -->
+      <div class="event-list" id="event-list"></div>
+      <noscript>Please enable JavaScript to see the list of upcoming events.</noscript>
+    </section>
+    
+    <section class="nes-container is-rounded with-title" aria-labelledby="info-heading">
+      <h2 id="info-heading" class="title">Useful Information & Links</h2>
+      <p>To sign up for event notifications and reminders, <span class="nes-text mailing-list">please join the mailing list at $MAILING_LIST</span>.</p>
+      <p>People interested in this group may also be interested in the following (non-Penn-affiliated) groups serving similar communities:</p>
+      <ul class="nes-list is-disc">
+        <li><a href="https://us-rse.org">US-RSE</a> hosts events, a Slack workspace, and more</li>
+        <li><a href="https://carcc.org">CaRCC</a> is a consortium advocating for and adancing campus resaerch computing and data professionals</li>
+        <li><a href="https://joss.theoj.org">JOSS</a> is a journal focused on research software.</li>
+      </ul>
+    </section>
+
+    <section class="nes-container is-rounded with-title" aria-labelledby="about-heading">
+      <h2 class="title" id="about-heading">About</h2>
+      <p>Research Software Engineers (RSEs) are individuals who regularly use expertise in programming to advance research. This can include a wide range of people from graduate students to full-time software engineers employed at universities and research labs. RSEs can work inside, and outside of, academia and often apply their combination of unique domain knowledge and software engineering skills.</p>
+      
+      <p>This group is focused on bringing together these practicioners from across Penn for in-person meetings to help develop a community and share knowledge.</p>
+      
+      <h3>RSEs at Penn</h3>
+      <p>RSEs provide a critical workforce that supports the University of Pennsylvania research mission. Largely owing to the incredible breadth and specialization in research programs at the University, there are many RSEs who operate in isolated niches, without a clear understanding of their own identity and career trajectory. The Penn RSE-CoP seeks to generate a community from these scattered staff.</p>
+      
+      <h3 id="mission-heading">Mission</h3>
+      <p>The mission of this group is to foster a coherent identity for RSEs, and staff, faculty, and students in similar roles across the University. It aims to provide a forum for them to exchange ideas, and create opportunities for collaborations that will benefit research productivity writ large.</p>
+      
+      <h3>Status and Future</h3>
+      <p>The Penn RSE-CoP originated organically, driven by RSEs themselves, and we are beginning our first events. Students, faculty, and staff (including postdocs) at the University of Pennsylvania are warmly invited to attend!</p>
+    </section>
+
+    <footer class="nes-container is-rounded with-title" aria-labelledby="contact-heading">
+      <h2 class="title" id="contact-heading">Contact Us</h2>
+      <p>The RSE-CoP is an ongoing collaboration between Ryan Bradley (<a href="https://parcc.upenn.edu">PARCC</a>), Josh Borrow (<a href="https://www.physics.upenn.edu">Physics & Astronomy</a>), and Chris Jimenez and Jaj Karajgikar (<a href="https://www.library.upenn.edu">Penn Libraries</a>). Questions and comments can be directed to Josh Borrow at:</p>
+      <!-- Add href="mailto:your-address" to turn the email into a link. -->
+      <p><a href="mailto:borrowj@sas.upenn.edu">borrowj@sas.upenn.edu</a></p>
+    </footer>
+    
+    <section>
+      <p>This website was created using the <a href="https://nostalgic-css.github.io/NES.css/">NES.css</a> CSS framework, which is available under an MIT license.</p>
+    </section>
+  </main>
+
+  <!-- Edit the calendar button label here if needed. -->
+  <template id="event-template">
+    <article class="nes-container is-rounded event">
+      <h3></h3>
+      <p class="event-date"><time></time></p>
+      <p class="event-location" hidden></p>
+      <p class="event-summary"></p>
+      <button class="nes-btn is-disabled" type="button" disabled>Add to calendar</button>
+    </article>
+  </template>
 </body>
 </html>
