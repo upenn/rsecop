@@ -38,7 +38,7 @@ const events = [
     start: "",
     end: "",
     location: "RDDSx @ Van Pelt-Dietrich Library Center, 3420 Walnut Street, Philadelphia, PA 19104-6206",
-    summary: "Our third event will be a mini-poster sesssion, where we will invite attendees to present an A3 (double letter)-sized poster highlighting their RSE work.",
+    summary: "Our third event will be a mini-poster session, where we will invite attendees to present an A3 (double letter)-sized poster highlighting their RSE work.",
   },
 ];
 
